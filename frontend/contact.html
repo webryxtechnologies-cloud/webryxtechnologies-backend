@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f5f7fb}
+header{display:flex;justify-content:space-between;padding:15px 50px;background:#fff}
+nav a{margin:0 15px;text-decoration:none;color:#333}
+.form-box{padding:50px;text-align:center}
+input,textarea,select{width:300px;margin:10px;padding:10px}
+button{padding:10px 20px;background:#4b4f8f;color:#fff;border:none;cursor:pointer}
+button:disabled{background:#999}
+.footer{background:#222;color:#fff;padding:30px;text-align:center}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="form-box">
+<h2>Contact Us</h2>
+
+<form id="form">
+<input id="name" name="name" placeholder="Name" required>
+<input id="email" name="email" placeholder="Email" required>
+<input id="phone" name="phone" placeholder="Phone" required>
+
+<select id="service" name="service">
+<option value="Web Designing">Web Designing</option>
+<option value="Web Development">Web Development</option>
+</select>
+
+<textarea id="message" name="message" placeholder="Message"></textarea>
+
+<br>
+<button id="btn" type="submit">Submit</button>
+</form>
+
+</div>
+
+<div class="footer">
+<p>Email: webryxtechnologies@gmail.com</p>
+<p>Phone: 8678988433</p>
+<p>
+<a href="https://www.linkedin.com/in/webryx-technologies-0482283bb" target="_blank" style="color:#fff;">
+LinkedIn
+</a>
+</p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const form = document.getElementById("form");
+  const btn = document.getElementById("btn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    btn.disabled = true;
+    btn.innerText = "Sending...";
+
+    const data = {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      phone: document.getElementById("phone").value,
+      service: document.getElementById("service").value,
+      message: document.getElementById("message").value
+    };
+
+    try {
+      const res = await fetch("https://webryx-backend.onrender.com/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+
+      if (res.ok) {
+        alert("✅ Submitted successfully!");
+        form.reset();
+      } else {
+        alert("❌ Error: " + result.error);
+      }
+
+    } catch (err) {
+      console.error(err);
+      alert("❌ Server not reachable (wait 30 sec if sleeping)");
+    }
+
+    btn.disabled = false;
+    btn.innerText = "Submit";
+  });
+
+});
+</script>
+
+</body>
+</html>
